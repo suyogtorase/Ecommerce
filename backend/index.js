@@ -2,7 +2,9 @@ import express from 'express';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import cors from 'cors';
-import router from './routes/todoRouter.js';
+import productRouter from './routes/productRouter.js';
+import cartRouter from './routes/cartRouter.js';
+import orderRouter from './routes/orderRouter.js';
 import path from 'path';
 
 dotenv.config();
@@ -19,14 +21,16 @@ app.use(cors({
 app.use(express.json());
 
 mongoose
-  .connect("mongodb://127.0.0.1:27017/ToDo")
+  .connect("mongodb://127.0.0.1:27017/Ecommerce")
   .then(() => console.log("MongoDB connected successfully"))
   .catch((err) => {
     console.error("MongoDB connection error:", err.message);
     process.exit(1);
   });
 
-app.use('/api', router);
+app.use('/api/products', productRouter);
+app.use('/api/cart', cartRouter);
+app.use('/api/orders', orderRouter);
 
 // Serve static files from the React app
 app.use(express.static(path.join(__dirname, "/frontend/dist")));

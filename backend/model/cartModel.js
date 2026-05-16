@@ -20,20 +20,20 @@ import mongoose from "mongoose";
 
 // mongosh -> for checking
 
-const todoSchema = new mongoose.Schema({
-    title: {
-        type: String,
-        required: true,
-        trim: true,
+const cartSchema = new mongoose.Schema({
+
+    productId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Product",
     },
 
-    completed: {
-        type: Boolean,
-        default: false,
+    quantity: {
+        type: Number,
+        default: 1,
     }
 
 }, { timestamps: true });
 
-const Todo = mongoose.model("Todo", todoSchema);
+const Cart = mongoose.model("Cart", cartSchema);
 
-export { Todo };
+export { Cart };
