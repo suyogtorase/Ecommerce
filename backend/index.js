@@ -41,6 +41,7 @@ app.use(express.static(path.join(__dirname, "/frontend/dist")));
 // curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 // sudo apt install -y nodejs
 
+
 app.use((req, res) => {
   // Don't serve index.html for API routes (should already be handled above)
   if (!req.path.startsWith('/api')) {
